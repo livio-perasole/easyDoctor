@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contatti e orari | Easy Doctor</title>
+  <script src="js/theme-init.js"></script>
+  <link rel="icon" href="resources/logo.png">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+  <link rel="stylesheet" href="css/style.css?v=4">
+</head>
+<body class="clinic-page">
+  <a class="skip-link" href="#contenuto">Vai al contenuto</a>
+  <site-navbar></site-navbar>
+  <main id="contenuto">
+
+    <section class="reception" data-reveal><div class="clinic-wrap reception-inner">
+      <div><h1>La segreteria</h1><a class="reception-phone" href="tel:+390815550180">081 555 0180</a><p><a href="mailto:info@easydoctor.it">info@easydoctor.it</a></p>
+      <dl class="hours-list"><div><dt>Lunedì–venerdì</dt><dd>08–18</dd></div><div><dt>Sabato</dt><dd>08–13</dd></div><div><dt>Domenica</dt><dd>Chiuso</dd></div></dl></div>
+      <img src="resources/segreteria.svg" alt="Due sedie sotto una finestra ad arco">
+    </div></section>
+    <section class="clinic-wrap chapter contact-columns">
+      <div data-reveal><h2>Recapiti delle sedi</h2><div id="centers-map-list"></div></div>
+      <div data-reveal><h2>Cerchi il referto?</h2><p>Ritrova i documenti della visita nella tua area personale.</p><a class="clinic-button" href="admin.html#referti">Vai alla tua area personale</a></div>
+    </section>
+    <section class="clinic-wrap location-section">
+      <div class="location-copy" data-reveal><h2>Le nostre sedi</h2><p>Scegli una sede sulla mappa.</p><div id="map-detail" aria-live="polite"></div></div>
+      <div class="location-canvas" data-reveal><div id="centers-map" class="centers-map" role="region" aria-label="Mappa delle sedi Easy Doctor"></div><div id="centers-map-status" role="status" hidden></div></div>
+      <p class="location-note">I centri lavorano solo su appuntamento.</p>
+    </section>
+  </main>
+  <site-footer></site-footer>
+  <script src="js/layout-bars.js?v=4"></script>
+  <script src="js/common.js?v=4"></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script src="js/home.js?v=4"></script>
+</body>
+</html>

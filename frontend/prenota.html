@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="it">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Scegli specializzazione, centro medico, medico, data e orario per prenotare una visita.">
+  <title>Prenota una visita | Easy Doctor</title>
+  <script src="js/theme-init.js"></script>
+  <link rel="icon" type="image/png" href="resources/logo.png">
+  <link rel="stylesheet" href="css/style.css?v=4">
+</head>
+
+<body class="task-page booking-page">
+  <a class="skip-link" href="#contenuto">Vai al contenuto</a>
+  <site-navbar></site-navbar>
+
+  <main id="contenuto" class="page-main">
+    <div class="container page-grid">
+      <header class="page-intro" data-reveal>
+        <p class="eyebrow">Prenotazione online</p>
+        <h1>Prenota la tua visita</h1>
+        <p>Scegli l’area specialistica, il centro più comodo e una disponibilità reale.</p>
+      </header>
+
+      <section id="booking-auth-required" class="notice-card" aria-live="polite" data-reveal hidden>
+        <div>
+          <p class="eyebrow">Accesso richiesto</p>
+          <h2 id="booking-auth-title">Accedi per prenotare</h2>
+          <p id="booking-auth-message">La prenotazione è disponibile agli account paziente autenticati.</p>
+        </div>
+        <a class="button button-primary" href="admin.html">Accedi all’area personale</a>
+      </section>
+
+      <section id="visit-section" class="form-card" aria-labelledby="visit-title" data-reveal>
+        <div class="form-section-heading">
+          <span class="step-number" aria-hidden="true">1</span>
+          <div>
+            <p>Prima fase</p>
+            <h2 id="visit-title">Scegli la visita</h2>
+          </div>
+        </div>
+        <div class="field-grid field-grid-two">
+          <div class="field">
+            <label for="specialization">Specializzazione</label>
+            <select id="specialization" name="specialization" disabled>
+              <option value="">Caricamento specializzazioni…</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="medical-center">Centro medico</label>
+            <select id="medical-center" name="medicalCenter" disabled>
+              <option value="">Scegli prima la specializzazione</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="doctor">Medico</label>
+            <select id="doctor" name="doctor" disabled>
+              <option value="">Scegli prima il centro medico</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="appointment-date">Data</label>
+            <input id="appointment-date" name="date" type="date" disabled>
+          </div>
+        </div>
+        <article id="center-summary" class="center-summary" aria-live="polite" hidden>
+          <span class="center-summary-icon" aria-hidden="true">+</span>
+          <div><strong id="center-summary-name"></strong><span id="center-summary-address"></span></div>
+        </article>
+        <div id="doctors-message" class="status compact" role="status" aria-live="polite">Caricamento del catalogo…</div>
+        <p id="selected-doctor-fee" class="selected-doctor-fee" aria-live="polite" hidden></p>
+        <fieldset class="slots-fieldset">
+          <legend>Orari disponibili</legend>
+          <p id="slots-help" class="field-help">Scegli centro, medico e data.</p>
+          <div id="slots-status" class="status compact" role="status" aria-live="polite" hidden></div>
+          <div id="slots-list" class="slots-grid"></div>
+        </fieldset>
+      </section>
+
+      <form id="booking-form" class="form-card" novalidate data-reveal>
+        <div class="form-section-heading">
+          <span class="step-number" aria-hidden="true">2</span>
+          <div>
+            <p>Seconda fase</p>
+            <h2>I tuoi dati</h2>
+          </div>
+        </div>
+        <p class="form-note">I campi contrassegnati con * sono obbligatori.</p>
+        <div class="field-grid field-grid-two">
+          <div class="field field-full">
+            <label for="patient-name">Nome e cognome *</label>
+            <input id="patient-name" name="patientName" type="text" autocomplete="name" maxlength="120" required>
+          </div>
+          <div class="field">
+            <label for="patient-email">Email *</label>
+            <input id="patient-email" name="patientEmail" type="email" autocomplete="email" maxlength="160" required>
+          </div>
+          <div class="field">
+            <label for="patient-phone">Telefono *</label>
+            <input id="patient-phone" name="patientPhone" type="tel" autocomplete="tel" minlength="5" maxlength="40"
+              required>
+          </div>
+          <div class="field field-full">
+            <label for="notes">Note <span class="optional">(facoltative)</span></label>
+            <textarea id="notes" name="notes" rows="4" maxlength="1200"
+              placeholder="Indica eventuali esigenze utili alla visita"></textarea>
+          </div>
+        </div>
+        <div id="booking-message" class="status compact" role="status" aria-live="polite" hidden></div>
+        <button id="booking-submit" class="button button-primary" type="submit" disabled>Conferma la
+          prenotazione</button>
+      </form>
+
+      <section id="booking-success" class="success-card" aria-labelledby="success-title" tabindex="-1" hidden>
+        <span class="success-icon" aria-hidden="true">✓</span>
+        <div>
+          <p class="eyebrow">Richiesta registrata</p>
+          <h2 id="success-title">La tua prenotazione è stata ricevuta</h2>
+          <p>Conserva questo codice insieme all’email utilizzata. Ti serviranno per consultare o annullare la visita.
+          </p>
+          <div class="booking-code-wrap">
+            <span>Codice prenotazione</span>
+            <strong id="booking-code"></strong>
+          </div>
+          <p id="booking-summary" class="success-summary"></p>
+          <div class="button-row">
+            <a id="manage-booking-link" class="button button-primary" href="prenotazione.html">Gestisci la
+              prenotazione</a>
+            <a class="button button-secondary" href="index.html">Torna alla home</a>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <site-footer></site-footer>
+
+
+  <script src="js/layout-bars.js?v=4"></script>
+  <script src="js/common.js?v=4"></script>
+  <script src="js/booking.js"></script>
+</body>
+
+</html>

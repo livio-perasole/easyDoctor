@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Area personale Easy Doctor per amministratori, medici e utenti.">
+  <title>Area personale | Easy Doctor</title>
+  <script src="js/theme-init.js"></script>
+  <link rel="icon" type="image/png" href="resources/logo.png">
+  <link rel="stylesheet" href="css/style.css?v=4">
+</head>
+<body class="admin-body">
+  <a class="skip-link" href="#contenuto">Vai al contenuto</a>
+  <site-navbar></site-navbar>
+
+  <main id="contenuto" class="page-main">
+    <section id="login-section" class="container login-wrap" aria-labelledby="login-title">
+      <form id="login-form" class="form-card" novalidate>
+        <h1 id="login-title">Accedi</h1>
+        <div class="field"><label for="username">Nome utente o email</label><input id="username" autocomplete="username" required></div>
+        <div class="field"><label for="password">Password</label><input id="password" type="password" autocomplete="current-password" required></div>
+        <div id="login-message" class="status compact" role="status" aria-live="polite" hidden></div>
+        <button id="login-submit" class="button button-primary button-full" type="submit">Accedi</button>
+        <p class="auth-switch">Non hai un account? <a id="register-link" href="registrazione.html">Registrati</a></p>
+      </form>
+    </section>
+
+    <section id="dashboard" class="container dashboard" hidden>
+      <header class="dashboard-header" data-reveal>
+        <div><p class="eyebrow" id="dashboard-role">Area personale</p><h1 id="dashboard-title">Dashboard</h1></div>
+        <div class="button-row"><button id="refresh-button" class="button button-outline" type="button">Aggiorna</button><button id="logout-button" class="button button-secondary" type="button">Esci</button></div>
+      </header>
+      <div id="dashboard-message" class="status compact" role="status" aria-live="polite" hidden></div>
+
+      <section id="financial-panel" class="financial-panel" aria-labelledby="financial-title" data-reveal>
+        <div class="section-line financial-heading">
+          <div><p class="eyebrow">Andamento economico</p><h2 id="financial-title">Riepilogo finanziario</h2><p id="financial-caption">Importi calcolati sulle visite registrate.</p></div>
+        </div>
+        <div class="financial-grid">
+          <article class="financial-card financial-total" data-reveal><span id="financial-total-label">Totale</span><strong id="financial-total">€ 0,00</strong><small>Esclude le visite annullate</small></article>
+          <article class="financial-card completed" data-reveal><span id="financial-completed-label">Maturati</span><strong id="financial-completed">€ 0,00</strong><small id="financial-completed-count">0 visite completate</small></article>
+          <article class="financial-card scheduled" data-reveal><span id="financial-scheduled-label">Programmati</span><strong id="financial-scheduled">€ 0,00</strong><small id="financial-scheduled-count">0 visite programmate</small></article>
+        </div>
+      </section>
+
+      <div id="admin-panel" class="role-panel" hidden>
+        <section aria-labelledby="summary-title" data-reveal>
+          <div class="section-line"><h2 id="summary-title">Riepilogo prenotazioni</h2></div>
+          <div class="summary-grid">
+            <article class="summary-card" data-reveal><span>Totali</span><strong id="summary-total">0</strong></article>
+            <article class="summary-card requested" data-reveal><span>Da gestire</span><strong id="summary-requested">0</strong></article>
+            <article class="summary-card confirmed" data-reveal><span>Confermate</span><strong id="summary-confirmed">0</strong></article>
+            <article class="summary-card cancelled" data-reveal><span>Annullate</span><strong id="summary-cancelled">0</strong></article>
+            <article class="summary-card available" data-reveal><span>Slot liberi</span><strong id="summary-available">0</strong></article>
+          </div>
+        </section>
+
+        <section class="dashboard-section" aria-labelledby="doctors-title" data-reveal>
+          <div class="section-line"><div><h2 id="doctors-title">Medici</h2><p>Creazione, modifica e disattivazione logica.</p></div></div>
+          <form id="doctor-form" class="form-card compact-form" novalidate>
+            <input id="doctor-id" type="hidden">
+            <div class="field-grid field-grid-three">
+              <div class="field"><label for="doctor-name">Nome completo</label><input id="doctor-name" maxlength="120" required></div>
+              <div class="field"><label for="doctor-username">Email / username</label><input id="doctor-username" type="email" maxlength="160" required></div>
+              <div class="field"><label for="doctor-password">Password iniziale</label><input id="doctor-password" type="password" minlength="8" maxlength="80" required></div>
+              <div class="field"><label for="doctor-specialization">Specializzazione</label><select id="doctor-specialization" required></select></div>
+              <div class="field"><label for="doctor-center">Centro medico</label><select id="doctor-center" required></select></div>
+              <div class="field"><label for="doctor-fee">Tariffa visita (€)</label><input id="doctor-fee" type="number" min="0.01" max="999999.99" step="0.01" inputmode="decimal" required></div>
+              <div class="field"><label for="doctor-bio">Profilo breve</label><input id="doctor-bio" maxlength="1200" required></div>
+            </div>
+            <div class="button-row"><button id="doctor-submit" class="button button-primary" type="submit">Aggiungi medico</button><button id="doctor-edit-cancel" class="button button-ghost" type="button" hidden>Annulla modifica</button></div>
+            <div id="doctor-form-message" class="status compact" role="status" aria-live="polite" hidden></div>
+          </form>
+          <div id="doctors-status" class="status compact" role="status" aria-live="polite" hidden></div>
+          <div class="table-wrap"><table><thead><tr><th>Medico</th><th>Specializzazione</th><th>Centro</th><th>Tariffa</th><th>Account</th><th>Stato</th><th>Azioni</th></tr></thead><tbody id="admin-doctors-body"></tbody></table></div>
+        </section>
+
+        <section class="dashboard-section" aria-labelledby="admin-appointments-title" data-reveal>
+          <div class="section-line filters-line"><div><h2 id="admin-appointments-title" tabindex="-1">Tutti gli appuntamenti</h2><p id="admin-appointments-count"></p></div>
+            <div class="filter-group"><div class="field"><label for="admin-status-filter">Stato</label><select id="admin-status-filter"><option value="">Tutti</option><option value="REQUESTED">Da confermare</option><option value="CONFIRMED">Confermati</option><option value="CANCELLED">Annullati</option><option value="COMPLETED">Completati</option></select></div><div class="field"><label for="admin-doctor-filter">Medico</label><select id="admin-doctor-filter"><option value="">Tutti</option></select></div><div class="field"><label for="admin-date-filter">Data</label><input id="admin-date-filter" type="date"></div></div>
+          </div>
+          <div id="admin-appointments-status" class="status compact" role="status" aria-live="polite" hidden></div>
+          <div class="table-wrap"><table><thead><tr><th>Prenotazione</th><th>Visita</th><th>Paziente</th><th>Importo</th><th>Stato</th></tr></thead><tbody id="admin-appointments-body"></tbody></table></div>
+        </section>
+      </div>
+
+      <div id="doctor-panel" class="role-panel" hidden>
+        <section class="dashboard-section" aria-labelledby="doctor-appointments-title" data-reveal>
+          <div class="section-line filters-line"><div><h2 id="doctor-appointments-title">Agenda ambulatorio</h2><p id="doctor-appointments-count"></p></div><div class="filter-group"><div class="field"><label for="doctor-date-filter">Data</label><div class="agenda-calendar"><button type="button" class="calendar-nav-button" data-day-step="-1" aria-label="Giorno precedente">←</button><input id="doctor-date-filter" type="date" required><button type="button" class="calendar-nav-button" data-day-step="1" aria-label="Giorno successivo">→</button></div></div><div class="field"><label for="doctor-status-filter">Stato</label><select id="doctor-status-filter"><option value="">Tutti</option><option value="REQUESTED">Da confermare</option><option value="CONFIRMED">Confermati</option><option value="CANCELLED">Annullati</option><option value="COMPLETED">Completati</option></select></div></div></div>
+          <div id="doctor-appointments-status" class="status compact" role="status" aria-live="polite" hidden></div>
+          <div id="doctor-appointments-body" class="agenda-list"></div>
+        </section>
+        <section class="dashboard-section" aria-labelledby="availability-title" data-reveal>
+          <h2 id="availability-title" tabindex="-1">Calendario orari</h2>
+              <section class="availability-calendar" aria-labelledby="availability-calendar-title">
+                <div class="availability-calendar-toolbar">
+                  <button id="availability-month-previous" class="calendar-nav-button" type="button" aria-label="Mese precedente">
+                    <svg aria-hidden="true" viewBox="0 0 20 20" focusable="false"><path d="m12.5 5-5 5 5 5" /></svg>
+                  </button>
+                  <h3 id="availability-calendar-title" aria-live="polite"></h3>
+                  <button id="availability-month-next" class="calendar-nav-button" type="button" aria-label="Mese successivo">
+                    <svg aria-hidden="true" viewBox="0 0 20 20" focusable="false"><path d="m7.5 5 5 5-5 5" /></svg>
+                  </button>
+                </div>
+                <div class="availability-weekdays" aria-hidden="true"><span>Lun</span><span>Mar</span><span>Mer</span><span>Gio</span><span>Ven</span><span>Sab</span><span>Dom</span></div>
+                <div id="availability-calendar-grid" class="availability-calendar-grid" role="group" aria-labelledby="availability-calendar-title"></div>
+                <p class="availability-calendar-help"><span class="slot-dot" aria-hidden="true"></span> Giorni con fasce in calendario</p>
+              </section>
+        </section>
+        <section class="daily-hours" aria-labelledby="availability-selected-date" data-reveal>
+            <h3 id="availability-selected-date" aria-live="polite"></h3>
+            <ul id="availability-body"></ul>
+            <details class="slot-creator"><summary>Aggiungi una fascia</summary>
+              <form id="availability-form" novalidate>
+                <div class="field">
+                  <label for="availability-time">Fascia oraria</label>
+                  <select id="availability-time" required disabled>
+                    <option value="">Scegli prima un giorno</option>
+                  </select>
+                </div>
+                <button class="button button-primary" type="submit">Aggiungi disponibilità</button>
+              </form>
+            </details>
+            <div id="availability-message" class="status compact" role="status" aria-live="polite" hidden></div>
+        </section>
+        <section class="dashboard-section" aria-labelledby="completed-title" data-reveal>
+          <h2 id="completed-title">Visite concluse e referti</h2>
+          <div id="completed-visits" class="completed-visits"></div>
+        </section>
+      </div>
+
+      <div id="user-panel" class="role-panel" hidden>
+        <section class="dashboard-section" aria-labelledby="active-title" data-reveal><div class="section-line"><h2 id="active-title">Prenotazioni attive</h2></div><div id="user-active" class="appointment-list"></div></section>
+        <section class="dashboard-section" aria-labelledby="history-title" data-reveal><div class="section-line"><h2 id="history-title">Storico visite</h2></div><div id="user-history" class="appointment-list"></div></section>
+        <section class="dashboard-section" aria-labelledby="reports-title" data-reveal><div class="section-line"><div><h2 id="reports-title" tabindex="-1">I miei referti</h2><p>Documenti associati alle visite effettuate.</p></div></div><div id="user-reports" class="appointment-list"></div></section>
+
+      </div>
+    </section>
+  </main>
+  <site-footer></site-footer>
+  <script src="js/layout-bars.js?v=4"></script>
+  <script src="js/common.js?v=4"></script>
+  <script src="js/admin.js?v=4"></script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="600 106 338 368" role="img" aria-label="Due sedie sotto una finestra ad arco"><g stroke="#183f40" stroke-width="3" stroke-linejoin="round" fill="none">
+    <path d="M645 340V241a117 117 0 0 1 234 0v99z" fill="#d5e0d4"/>
+    <path d="M657 327v-86a105 105 0 0 1 210 0v86zM762 135v192M658 246h208"/>
+    <path d="M670 312q46-67 88-38t98-31" stroke="#72938a"/>
+    <path d="M613 460h302" stroke="#84968e"/>
+    <g id="seat">
+      <path d="M670 406l-10 49m78-57 14 57m-61-65-5 53m67-57 14 57"/>
+      <path d="M659 367q-4-10 8-12l55-5q10-1 13 10l8 29-72 7z" fill="#bd7152"/>
+      <path d="m671 396 72-7 18 7q5 5-2 8l-75 7q-8 1-13-3l-9-6q-4-4 9-6z" fill="#d49879"/>
+    </g>
+    <use href="#seat" transform="translate(113 -9)"/>
+  </g>
+</svg>

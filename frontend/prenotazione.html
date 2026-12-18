@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="it">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Consulta o annulla una prenotazione presso Easy Doctor.">
+  <title>La mia prenotazione | Easy Doctor</title>
+  <script src="js/theme-init.js"></script>
+  <link rel="icon" type="image/png" href="resources/logo.png">
+  <link rel="stylesheet" href="css/style.css?v=4">
+</head>
+
+<body class="task-page appointment-page">
+  <a class="skip-link" href="#contenuto">Vai al contenuto</a>
+  <site-navbar></site-navbar>
+
+  <main id="contenuto" class="page-main">
+    <div class="container narrow-container">
+      <header class="page-intro" data-reveal>
+        <p class="eyebrow">Area paziente</p>
+        <h1>La mia prenotazione</h1>
+        <p>Inserisci il codice della prenotazione e la stessa email utilizzata durante la richiesta.</p>
+      </header>
+
+      <form id="lookup-form" class="form-card" novalidate data-reveal>
+        <div class="field-grid field-grid-two">
+          <div class="field">
+            <label for="booking-code-input">Codice prenotazione *</label>
+            <input id="booking-code-input" name="bookingCode" type="text" autocomplete="off" maxlength="24" required>
+          </div>
+          <div class="field">
+            <label for="lookup-email">Email *</label>
+            <input id="lookup-email" name="email" type="email" autocomplete="email" maxlength="160" required>
+          </div>
+        </div>
+        <div id="lookup-message" class="status compact" role="status" aria-live="polite" hidden></div>
+        <button id="lookup-submit" class="button button-primary" type="submit">Cerca prenotazione</button>
+      </form>
+
+      <section id="appointment-result" class="appointment-card" aria-labelledby="appointment-title" tabindex="-1"
+        hidden>
+        <div class="appointment-head">
+          <div>
+            <p class="eyebrow">Dettaglio visita</p>
+            <h2 id="appointment-title">Prenotazione <span id="result-code"></span></h2>
+          </div>
+          <span id="result-status" class="badge"></span>
+        </div>
+        <dl class="details-list">
+          <div>
+            <dt>Medico</dt>
+            <dd id="result-doctor"></dd>
+          </div>
+          <div>
+            <dt>Specializzazione</dt>
+            <dd id="result-specialty"></dd>
+          </div>
+          <div>
+            <dt>Centro medico</dt>
+            <dd id="result-center"></dd>
+          </div>
+          <div>
+            <dt>Data e ora</dt>
+            <dd id="result-date"></dd>
+          </div>
+          <div>
+            <dt>Paziente</dt>
+            <dd id="result-patient"></dd>
+          </div>
+          <div>
+            <dt>Email</dt>
+            <dd id="result-email"></dd>
+          </div>
+          <div>
+            <dt>Telefono</dt>
+            <dd id="result-phone"></dd>
+          </div>
+          <div id="result-cost-row">
+            <dt>Costo visita</dt>
+            <dd id="result-cost"></dd>
+          </div>
+          <div id="result-notes-row">
+            <dt>Note</dt>
+            <dd id="result-notes"></dd>
+          </div>
+          <div id="result-cancellation-row" hidden>
+            <dt>Motivazione cancellazione</dt>
+            <dd id="result-cancellation"></dd>
+          </div>
+        </dl>
+        <div id="cancel-message" class="status compact" role="status" aria-live="polite" hidden></div>
+        <button id="cancel-booking" class="button button-danger" type="button">Annulla prenotazione</button>
+        <a class="button button-outline" href="admin.html">Apri area personale</a>
+      </section>
+
+      <section id="account-appointments-section" class="account-appointments" aria-labelledby="account-appointments-title" data-reveal hidden>
+        <div class="section-line">
+          <div>
+            <h2 id="account-appointments-title">Le mie visite</h2>
+            <p>Visite associate al tuo account.</p>
+          </div>
+        </div>
+        <div id="account-appointments-status" class="status compact" role="status" aria-live="polite" hidden></div>
+        <div id="account-appointments-list" class="appointment-list"></div>
+      </section>
+    </div>
+  </main>
+
+  <site-footer></site-footer>
+
+
+  <script src="js/layout-bars.js?v=4"></script>
+  <script src="js/common.js?v=4"></script>
+  <script src="js/appointment.js"></script>
+</body>
+
+</html>
