@@ -30,6 +30,15 @@ cd frontend
 python -m http.server 5173
 ```
 
-Il frontend sarà visibile in locale su http://localhost:5173.
+Il frontend è visibile in locale su http://localhost:5173.
 
 Il database viene creato e popolato automaticamente al primo avvio con dati mockati.
+
+## Documentazione API
+
+Le API REST di Easy Doctor sono documentate tramite OpenAPI e Swagger UI.
+
+Dopo aver avviato il backend, la documentazione è disponibile ai seguenti indirizzi:
+
+- [Swagger UI](http://localhost:8080/swagger-ui.html)
+- [OpenAPI](http://localhost:8080/v3/api-docs)
